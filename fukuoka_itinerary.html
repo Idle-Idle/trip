@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>후쿠오카 2박 3일 먹부림 &amp; 술부림</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Sans KR & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans KR"', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            cream: '#faf8f5',
+            ink: '#1e293b',
+            coral: '#e85d3f',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #faf8f5;
+      color: #1e293b;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen pb-10">
+  <!-- Mobile-First Container -->
+  <div class="max-w-md mx-auto min-h-screen bg-[#faf8f5] sm:my-6 sm:rounded-3xl sm:shadow-xl sm:border sm:border-stone-200/80 overflow-hidden">
+
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-30 bg-[#faf8f5]/95 backdrop-blur-md border-b border-stone-200/80 px-4 pt-5 pb-3">
+      <!-- Trip Title -->
+      <div class="flex items-start justify-between gap-2 mb-3">
+        <div>
+          <p class="text-[11px] font-bold tracking-wider text-[#e85d3f] mb-0.5">토·일·월 / 하카타 베이스</p>
+          <h1 class="text-xl font-extrabold text-[#1e293b] leading-tight">
+            후쿠오카 2박 3일<br />먹부림 &amp; 술부림
+          </h1>
+        </div>
+        <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-orange-50 text-[#e85d3f] border border-orange-200/70 shrink-0">
+          FUK
+        </span>
+      </div>
+
+      <!-- Hotel Quick-Info Card -->
+      <div class="bg-white rounded-2xl p-3 border border-stone-200/80 shadow-sm flex items-center justify-between gap-3 mb-3">
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <span class="text-sm">🏨</span>
+            <p class="text-xs font-bold text-[#1e293b] truncate">리치몬드호텔 하카타에키마에</p>
+          </div>
+          <p class="text-[11px] text-slate-500 mt-0.5 truncate">하카타역 동쪽 출구 / 주요 식당 도보 5~10분</p>
+        </div>
+        <a
+          id="hotel-map-link"
+          href="https://www.google.com/maps/place/%EB%A6%AC%EC%B9%98%EB%AA%AC%EB%93%9C%ED%98%B8%ED%85%94+%ED%95%98%EC%B9%B4%ED%83%80%EC%97%90%ED%82%A4%EB%A7%88%EC%97%90/@33.588108,130.4194887,17z/data=!4m18!1m8!3m7!1s0x354191b7e60d6931:0x45471bc54b77561b!2z7J2867O4IOOAkjgxMi0wMDEyIEZ1a3Vva2EsIEhha2F0YSBXYXJkLCBIYWthdGFla2ljaMWrxY1nYWksIDYg44Oq44OD44OB44Oi44Oz44OJ44Ob44OG44Or5Y2a5aSa6aeF5YmN!3b1!8m2!3d33.588108!4d130.4220636!16s%2Fg%2F11mcy4fs17!3m8!1s0x354191b7e5f00001:0x4985fc1e78aecb1e!5m2!4m1!1i2!8m2!3d33.588108!4d130.4220636!16s%2Fg%2F11byylr9kz?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="shrink-0 inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-[#1e293b] text-white text-[11px] font-bold hover:bg-slate-700 active:scale-95 transition"
+        >
+          📍 숙소 지도
+        </a>
+      </div>
+
+      <!-- Tab Navigation -->
+      <nav id="tab-nav" class="grid grid-cols-4 gap-1.5 bg-stone-200/70 p-1 rounded-2xl" role="tablist">
+        <button data-tab="day1" role="tab" class="tab-btn py-2 rounded-xl text-xs font-bold transition-all bg-white text-[#1e293b] shadow-sm">
+          1일차(토)
+        </button>
+        <button data-tab="day2" role="tab" class="tab-btn py-2 rounded-xl text-xs font-bold transition-all text-slate-600 hover:text-[#1e293b]">
+          2일차(일)
+        </button>
+        <button data-tab="day3" role="tab" class="tab-btn py-2 rounded-xl text-xs font-bold transition-all text-slate-600 hover:text-[#1e293b]">
+          3일차(월)
+        </button>
+        <button data-tab="checklist" role="tab" class="tab-btn py-2 rounded-xl text-xs font-bold transition-all text-slate-600 hover:text-[#1e293b]">
+          메모
+        </button>
+      </nav>
+    </header>
+
+    <!-- Main Dynamic Content -->
+    <main id="content-area" class="px-4 py-5 space-y-4">
+      <!-- Rendered dynamically by JS -->
+    </main>
+
+    <!-- Footer -->
+    <footer class="px-4 pb-8 pt-2 text-center">
+      <p class="text-[11px] text-slate-400 leading-relaxed">
+        장소별 지도 버튼 누르면 구글 지도로 바로 넘어감
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    // Base URL variables constructed dynamically in JS
+    const GMAP_Q = 'https://maps.google.com/?q=';
+    const GMAP_S = 'https://maps.app.goo.gl/';
+
+    // Exact Hotel Google Maps URL
+    const HOTEL_MAP_URL = 'https://www.google.com/maps/place/%EB%A6%AC%EC%B9%98%EB%AA%AC%EB%93%9C%ED%98%B8%ED%85%94+%ED%95%98%EC%B9%B4%ED%83%80%EC%97%90%ED%82%A4%EB%A7%88%EC%97%90/@33.588108,130.4194887,17z/data=!4m18!1m8!3m7!1s0x354191b7e60d6931:0x45471bc54b77561b!2z7J2867O4IOOAkjgxMi0wMDEyIEZ1a3Vva2EsIEhha2F0YSBXYXJkLCBIYWthdGFla2ljaMWrxY1nYWksIDYg44Oq44OD44OB44Oi44Oz44OJ44Ob44OG44Or5Y2a5aSa6aeF5YmN!3b1!8m2!3d33.588108!4d130.4220636!16s%2Fg%2F11mcy4fs17!3m8!1s0x354191b7e5f00001:0x4985fc1e78aecb1e!5m2!4m1!1i2!8m2!3d33.588108!4d130.4220636!16s%2Fg%2F11byylr9kz?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D';
+
+    // Build map URL from either short or query
+    function buildMapHref(item) {
+      if (item.short) return GMAP_S + item.short;
+      if (item.query) return GMAP_Q + item.query;
+      return '';
+    }
+
+    // Bind hotel map button href dynamically
+    const hotelLink = document.getElementById('hotel-map-link');
+    if (hotelLink) {
+      hotelLink.href = HOTEL_MAP_URL;
+    }
+
+    // Category pill color palette
+    const categoryStyles = {
+      '이동': 'bg-slate-100 text-slate-700 border-slate-200',
+      '점심': 'bg-orange-50 text-[#e85d3f] border-orange-200',
+      '아점': 'bg-amber-50 text-amber-800 border-amber-200',
+      '저녁': 'bg-rose-50 text-rose-700 border-rose-200',
+      '2차': 'bg-purple-50 text-purple-700 border-purple-200',
+      '야식': 'bg-indigo-50 text-indigo-700 border-indigo-200',
+      '쇼핑': 'bg-emerald-50 text-emerald-700 border-emerald-200',
+      '산책/쇼핑': 'bg-emerald-50 text-emerald-700 border-emerald-200',
+      '투어': 'bg-sky-50 text-sky-700 border-sky-200',
+      '픽업': 'bg-cyan-50 text-cyan-800 border-cyan-200',
+      '숙소': 'bg-stone-100 text-stone-700 border-stone-200',
+      '산책': 'bg-lime-50 text-lime-800 border-lime-200',
+      '기상': 'bg-yellow-50 text-yellow-800 border-yellow-200',
+      '대기': 'bg-neutral-100 text-neutral-700 border-neutral-200',
+      '공항': 'bg-sky-50 text-sky-800 border-sky-200',
+    };
+
+    // Exact Itinerary Data (토·일·월 일정)
+    const itineraryData = {
+      day1: {
+        title: '1일차 (토)',
+        subtitle: '인천 출발 → 하카타 → 텐진 픽업 → 야끼니꾸 → 크루즈',
+        items: [
+          { time: '08:00', category: '이동', name: '인천공항 제1터미널 집결', note: '이스타항공 출국 수속' },
+          { time: '09:25', category: '이동', name: '인천 출발 → 후쿠오카행', note: '이스타항공' },
+          { time: '10:55', category: '이동', name: '후쿠오카 공항 도착 & 입국 수속', note: '' },
+          { time: '12:00', category: '이동', name: '공항 → 호텔 택시 이동 & 짐 맡기기', note: '약 15분 소요' },
+          { time: '12:30', category: '점심', name: '마구로토 고항 쿠로다한 하카타점', note: '', short: 'r1mSoW1PdPiiaxhr7?g_st=ic' },
+          { time: '13:35', category: '이동', name: '텐진 이동 (나나쿠마선)', note: '하카타 → 텐진미나미 (2정거장)' },
+          { time: '14:00', category: '픽업', name: '오픈 클리닉 텐진원 (슬림클리닉 제휴)', note: '메트라이프 텐진 빌딩 4층', query: '福岡県福岡市中央区天神1-2-12+メットライフ天神ビル' },
+          { time: '16:00', category: '숙소', name: '호텔 체크인 & 간단 재정비', note: '' },
+          { time: '17:30', category: '저녁', name: '시치린야 (야끼니꾸 + 생맥주)', note: '', short: 'wJmW4ae1W4fQLNjS8?g_st=ic' },
+          { time: '19:45', category: '투어', name: '나카스강 리버 크루즈 (20:00 탑승)', note: '후쿠하쿠 만남의 다리 선착장', short: 'BoYiwiKstits2yfE8?g_st=ic' },
+          { time: '20:40', category: '산책/쇼핑', name: '나카스강 & 텐진 산책 + 리쿼마운틴 · 돈키호테', note: '리쿼마운틴 새벽 2시 마감', query: 'リカーマウンテン+中洲店' },
+          { time: '22:00', category: '2차', name: '신지다이 텐진점 (닭껍질 꼬치 이자카야)', note: '', short: 'onS35JPFYLj2Yy1y9?g_st=ic' },
+          { time: '24:00', category: '야식', name: '멘야잇시 (해장 돈코츠 라멘)', note: '', query: '麺屋一矢+福岡市博多区中洲' },
+        ],
+      },
+      day2: {
+        title: '2일차 (일)',
+        subtitle: '장어덮밥 → 오호리 공원 → 술 쇼핑 → 모츠나베',
+        items: [
+          { time: '09:00', category: '기상', name: '기상 & 준비', note: '' },
+          { time: '11:00', category: '아점', name: '히츠마부시 빈쵸 나카스카와바타점 (장어덮밥)', note: '', query: 'ひつまぶし備長+中洲川端店' },
+          { time: '13:00', category: '산책', name: '오호리 공원 & 후쿠오카 성터', note: '', query: '大濠公園+福岡市中央区' },
+          { time: '15:00', category: '쇼핑', name: '① 위스키: 야마야 다이묘점', note: '', query: 'やまや+大名店' },
+          { time: '15:40', category: '쇼핑', name: '② 사케: 스미요시 슈한 (아뮤플라자 1층)', note: '일요일 08:00~21:00 영업', query: '住吉酒販+博多駅店' },
+          { time: '16:30', category: '숙소', name: '호텔에 술 내려두기 & 휴식', note: '' },
+          { time: '17:00', category: '저녁', name: '이치타카 하카타 본점 (모츠나베 + 오징어회)', note: '', query: '博多もつ鍋+いちたか+博多本店' },
+          { time: '19:15', category: '2차', name: '하카타 후도 본점 (이자카야)', note: '', query: '博多風土+本店+福岡市博多区博多駅前' },
+          { time: '22:00', category: '야식', name: '잇소우 본점 (돈코츠 라멘)', note: '조기 마감 주의', query: '博多一双+博多駅東本店' },
+          { time: '23:00', category: '쇼핑', name: '돈키호테 나카스점 or 마트 2차 쇼핑', note: '숙소 복귀 전 편의점' },
+        ],
+      },
+      day3: {
+        title: '3일차 (월)',
+        subtitle: '멘타이요리 오픈런 → 하카타역 → 공항 → 귀국',
+        items: [
+          { time: '09:30', category: '숙소', name: '체크아웃 & 호텔 짐 맡기기', note: '' },
+          { time: '10:30', category: '대기', name: '하카타역 주변 산책 & 아점 오픈런 대기', note: '11:00 오픈' },
+          { time: '11:00', category: '아점', name: '멘타이요리 하카타 쇼보안', note: '아뮤플라자 9층', query: 'めんたい料理+博多+椒房庵' },
+          { time: '12:10', category: '쇼핑', name: '하카타역/아뮤플라자 디저트 & 기념품', note: '', query: 'JR博多シティ' },
+          { time: '13:00', category: '이동', name: '호텔 짐 찾기 → 공항 택시 이동', note: '약 15분 소요' },
+          { time: '13:30', category: '공항', name: '공항 도착 & 출국 수속 + 면세점', note: '' },
+          { time: '15:20', category: '이동', name: '후쿠오카 출발', note: '이스타항공' },
+          { time: '16:30', category: '이동', name: '인천공항 도착', note: '귀국 완료' },
+        ],
+      },
+    };
+
+    // Checklist items
+    const checklistItems = [
+      { id: 'chk-0', text: '08:00까지 인천공항 1터미널 집결 (이스타항공 09:25 출발)' },
+      { id: 'chk-1', text: '1일차 밤: 크루즈 → 리쿼마운틴 → 텐진 돈키호테 → 신지다이' },
+      { id: 'chk-2', text: '2일차 술 쇼핑: 오호리 공원 → 야마야 다이묘점 → 하카타역 스미요시 슈한 → 숙소에 내려두기' },
+      { id: 'chk-3', text: '크루즈 20:00 배 타려면 19:45까지 선착장 도착' },
+      { id: 'chk-4', text: '잇소우 본점 22:00 방문 (줄 길면 조기 마감 주의)' },
+    ];
+
+    const STORAGE_KEY = 'fukuoka_2n3d_checklist_v4';
+
+    function loadCheckedState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveCheckedState(state) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // Ignore storage errors
+      }
+    }
+
+    let currentTab = 'day1';
+    let checkedState = loadCheckedState();
+
+    const contentArea = document.getElementById('content-area');
+    const tabButtons = document.querySelectorAll('.tab-btn');
+
+    function updateTabsUI() {
+      tabButtons.forEach((btn) => {
+        const isActive = btn.dataset.tab === currentTab;
+        btn.className = isActive
+          ? 'tab-btn py-2 rounded-xl text-xs font-bold transition-all bg-white text-[#1e293b] shadow-sm'
+          : 'tab-btn py-2 rounded-xl text-xs font-bold transition-all text-slate-600 hover:text-[#1e293b]';
+      });
+    }
+
+    function renderDay(tabKey) {
+      const data = itineraryData[tabKey];
+      const bannerHtml = `
+        <div class="bg-[#1e293b] text-white rounded-2xl p-4 shadow-md">
+          <h2 class="text-base font-extrabold tracking-tight">${data.title}</h2>
+          <p class="text-xs text-slate-300 mt-1">${data.subtitle}</p>
+        </div>
+      `;
+
+      const listHtml = data.items
+        .map((item, idx) => {
+          const pillClass = categoryStyles[item.category] || 'bg-slate-100 text-slate-700 border-slate-200';
+          const isLast = idx === data.items.length - 1;
+          const href = buildMapHref(item);
+          const mapBtnHtml = href
+            ? `<a href="${href}" target="_blank" rel="noopener noreferrer"
+                 class="mt-2.5 inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-orange-50 text-[#e85d3f] border border-orange-200/80 text-xs font-bold hover:bg-orange-100 active:scale-95 transition">
+                 📍 지도 보기
+               </a>`
+            : '';
+
+          return `
+            <div class="relative flex gap-3">
+              <!-- Timeline Rail -->
+              <div class="flex flex-col items-center shrink-0 w-12">
+                <span class="text-[11px] font-extrabold text-[#1e293b] bg-white border border-stone-200 rounded-lg px-1.5 py-0.5 shadow-sm z-10">
+                  ${item.time}
+                </span>
+                ${!isLast ? '<div class="w-px flex-1 bg-stone-300/80 my-1"></div>' : ''}
+              </div>
+
+              <!-- Card -->
+              <div class="flex-1 bg-white rounded-2xl p-3.5 border border-stone-200/80 shadow-sm mb-3 min-w-0">
+                <div class="flex items-center gap-2 mb-1">
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold border ${pillClass}">
+                    ${item.category}
+                  </span>
+                </div>
+                <h3 class="text-sm font-bold text-[#1e293b] leading-snug break-keep">
+                  ${item.name}
+                </h3>
+                ${item.note ? `<p class="text-xs text-slate-500 mt-1 leading-relaxed break-keep">${item.note}</p>` : ''}
+                ${mapBtnHtml}
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+
+      contentArea.innerHTML = `${bannerHtml}<div class="pt-2">${listHtml}</div>`;
+    }
+
+    function renderChecklist() {
+      const doneCount = checklistItems.filter((item) => checkedState[item.id]).length;
+      const totalCount = checklistItems.length;
+      const pct = totalCount > 0 ? Math.round((doneCount / totalCount) * 100) : 0;
+
+      const bannerHtml = `
+        <div class="bg-[#e85d3f] text-white rounded-2xl p-4 shadow-md">
+          <div class="flex items-center justify-between">
+            <h2 class="text-base font-extrabold">메모</h2>
+            <span class="text-xs font-bold bg-white/20 px-2.5 py-1 rounded-full">${doneCount} / ${totalCount}</span>
+          </div>
+          <div class="w-full h-2 bg-white/25 rounded-full mt-3 overflow-hidden">
+            <div class="h-full bg-white rounded-full transition-all duration-300" style="width: ${pct}%"></div>
+          </div>
+        </div>
+      `;
+
+      const listHtml = checklistItems
+        .map((item) => {
+          const isChecked = !!checkedState[item.id];
+          return `
+            <button
+              type="button"
+              data-check-id="${item.id}"
+              class="check-item w-full text-left flex items-start gap-3 p-4 rounded-2xl border transition-all shadow-sm active:scale-[0.99] ${
+                isChecked
+                  ? 'bg-emerald-50/70 border-emerald-200'
+                  : 'bg-white border-stone-200/80 hover:border-orange-200'
+              }"
+            >
+              <span class="mt-0.5 shrink-0 w-5 h-5 rounded-lg flex items-center justify-center border text-xs font-bold transition-colors ${
+                isChecked
+                  ? 'bg-emerald-600 border-emerald-600 text-white'
+                  : 'bg-stone-50 border-stone-300 text-transparent'
+              }">
+                ✓
+              </span>
+              <span class="text-sm leading-relaxed break-keep ${
+                isChecked ? 'line-through text-slate-400' : 'text-[#1e293b] font-medium'
+              }">
+                ${item.text}
+              </span>
+            </button>
+          `;
+        })
+        .join('');
+
+      const resetHtml = `
+        <div class="pt-1 flex justify-end">
+          <button
+            type="button"
+            id="reset-btn"
+            class="text-xs font-semibold text-slate-400 hover:text-slate-600 underline underline-offset-4 px-2 py-1"
+          >
+            체크 상태 초기화
+          </button>
+        </div>
+      `;
+
+      contentArea.innerHTML = `${bannerHtml}<div class="space-y-2.5">${listHtml}</div>${resetHtml}`;
+
+      document.querySelectorAll('.check-item').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.checkId;
+          checkedState[id] = !checkedState[id];
+          saveCheckedState(checkedState);
+          renderChecklist();
+        });
+      });
+
+      const resetBtn = document.getElementById('reset-btn');
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          checkedState = {};
+          saveCheckedState(checkedState);
+          renderChecklist();
+        });
+      }
+    }
+
+    function render() {
+      updateTabsUI();
+      if (currentTab === 'checklist') {
+        renderChecklist();
+      } else {
+        renderDay(currentTab);
+      }
+    }
+
+    tabButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentTab = btn.dataset.tab;
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    render();
+  </script>
+</body>
+</html>
